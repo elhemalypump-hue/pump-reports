@@ -17,7 +17,7 @@
   const openWith = async key => { const b = await file; return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28)))); };
   const run = async d => {
     await Promise.all([lib('lib-exceljs.min.js'), lib('lib-jszip.min.js')]);
-    window.ASSET = d.img; document.getElementById('gate').remove();
+    window.LIBP = 'lib-'; window.ASSET = d.img; document.getElementById('gate').remove();
     const s = document.createElement('style'); s.textContent = d.css; document.head.append(s);
     document.title = 'Pump Reports'; document.body.innerHTML = d.html.replaceAll('src="elhemaly.png"', 'src="' + d.img['elhemaly.png'] + '"');
     for (const j of d.js) { const e = document.createElement('script'); e.textContent = j; document.body.append(e); }
